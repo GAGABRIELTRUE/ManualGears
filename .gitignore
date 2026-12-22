@@ -1,1 +1,5 @@
 node_modules/
+
+inimigos*.json
+ficha-*.json
+Export_Base_*.json
