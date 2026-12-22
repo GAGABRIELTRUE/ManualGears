@@ -2,8 +2,7 @@
 (() => {
     const paginas = [
         ['index.html', 'Início'],
-        ['regras.html', 'Regras'],
-        ['personagens.html', 'Personagens'],
+        ['fichas.html', 'Fichas'],
     ];
     const atual = location.pathname.split('/').pop() || 'index.html';
     const links = paginas.map(([url, nome]) => `
@@ -13,7 +12,7 @@
     document.body.insertAdjacentHTML('afterbegin', `
         <header class="fixed inset-x-0 top-0 h-16 flex items-center gap-3 px-4 bg-painel border-b-4 border-double border-metal">
             <button id="abrir-menu" type="button" aria-label="Abrir menu" class="p-2 text-2xl leading-none text-metal cursor-pointer">&#9776;</button>
-            <a href="index.html" class="font-titulo text-2xl text-metal">Manual Gears</a>
+            <a href="index.html" class="font-titulo text-2xl text-metal">Etern Gears</a>
             <button id="alternar-tema" type="button" class="ml-auto border border-metal px-3 py-1 text-sm cursor-pointer">Modo escuro</button>
         </header>
         <dialog id="menu" aria-label="Menu" class="m-0 h-dvh max-h-dvh w-64 bg-painel text-tinta border-r-4 border-double border-metal backdrop:bg-black/60">
@@ -24,5 +23,5 @@
         </dialog>`);
 
     document.body.insertAdjacentHTML('beforeend', `
-        <footer class="border-t-4 border-double border-metal py-6 text-center text-sm">Manual Gears</footer>`);
+        <footer class="border-t-4 border-double border-metal py-6 text-center text-sm">Etern Gears</footer>`);
 })();
