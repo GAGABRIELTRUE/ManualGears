@@ -180,7 +180,7 @@ function desenhar() {
         <div class="flex flex-wrap gap-2 items-end"><label class="flex-1 min-w-0">Monstro<select id="monstro" class="${CAIXA} w-full">${[...monstros].sort((a, b) => a.nome.localeCompare(b.nome)).map((m) => `<option value="${esc(m.id)}">${esc(m.nome)} (vida ${esc(m.vida || m.hp)})</option>`).join('')}</select></label>
         ${entrada('qtd', 'Quantos', 1)} ${botao('Adicionar', 'add', monstros.length ? '' : 'disabled')}</div>
         <div id="escolhidos" class="space-y-2">${listaEscolhidos()}</div>
-        <a class="underline text-base" href="monstros.html">Criar ou importar inimigo</a></section></div>
+        <a class="underline text-base" href="fichas.html">Criar ou importar inimigo</a></section></div>
         <div class="sticky bottom-0 bg-fundo border-t-4 border-double border-metal py-3 text-right">${botao('Começar batalha', 'comecar')}</div>`;
         return;
     }

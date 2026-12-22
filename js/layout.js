@@ -4,7 +4,6 @@
         ['index.html', 'Início'],
         ['fichas.html', 'Fichas'],
         ['batalha.html', 'Batalha'],
-        ['monstros.html', 'Inimigos'],
     ];
     const atual = location.pathname.split('/').pop() || 'index.html';
     const links = paginas.map(([url, nome]) => `

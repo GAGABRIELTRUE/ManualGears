@@ -1,7 +1,9 @@
+// Editor de personagem
+window.editorPersonagem = (() => {
 // Desenha a ficha e reage aos cliques
-let fichas = carregar();
-let atual = fichas[0]?.id;
-const area = document.getElementById('area');
+let fichas = [];
+let atual = null;
+const area = document.getElementById('ed-personagem');
 const ficha = () => fichas.find((f) => f.id === atual);
 
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -33,11 +35,7 @@ function bonusRacial(f, c) {
 function desenhar() {
     const foco = document.activeElement?.id;
     const f = ficha();
-    const barra = `<div class="flex flex-wrap gap-2 items-end">
-        ${lista('Ficha', 'escolher', atual, Object.fromEntries(fichas.map((x) => [x.id, x.nome || 'Sem nome'])))}
-        ${botao('Nova', 'nova')}${f ? botao('Exportar', 'exportar') + botao('Apagar', 'apagar') : ''}
-        <label class="border border-metal px-3 py-1 cursor-pointer">Importar<input type="file" id="importar" accept=".json" class="sr-only"></label></div>`;
-    if (!f) { area.innerHTML = barra + '<p>Crie uma ficha ou importe um arquivo.</p>'; return; }
+    if (!f || area.hidden) { area.innerHTML = ''; return; }
 
     const c = calcular(f);
     const vertentes = c.classe ? nomes(c.classe.vertentes) : {};
@@ -63,7 +61,7 @@ function desenhar() {
             .filter(Boolean).map((t) => `Talento ${t}: ${DADOS.talentos[t]}`),
     ].filter(Boolean);
 
-    area.innerHTML = barra
+    area.innerHTML = botao('Exportar esta ficha', 'exportar')
         + (pendentes.length ? `<p role="status" class="border-2 border-metal p-3">Falta escolher: ${pendentes.join(', ')}.</p>` : '')
         + secao('📜 Informações Básicas', grade(
             campo('Nome do Personagem', 'nome', f.nome) + campo('Nome do Jogador', 'jogador', f.jogador)
@@ -102,20 +100,10 @@ function desenhar() {
 const caminho = (obj, p) => p.split('.').reduce((o, k) => (o[k] ??= {}), obj);
 const atualizar = () => { salvar(fichas); desenhar(); };
 
-area.addEventListener('change', async (e) => {
+area.addEventListener('change', (e) => {
     const el = e.target;
-    if (el.id === 'importar') {
-        try {
-            const dados = JSON.parse(await el.files[0].text());
-            if (!dados.base || !Array.isArray(dados.itens)) throw new Error();
-            const nova = { ...novaFicha(), ...dados, id: Date.now().toString(36) };
-            fichas.push(nova); atual = nova.id; atualizar();
-        } catch { alert('Esse arquivo não é uma ficha válida.'); }
-        return;
-    }
     const p = el.dataset.p;
     if (!p) return;
-    if (p === 'escolher') { atual = el.value || atual; return desenhar(); }
     const f = ficha();
     if (p === 'vertente' && !confirm(`Escolher ${el.value}? Essa escolha não pode ser desfeita.`)) return desenhar();
     const partes = p.split('.'), chave = partes.pop();
@@ -132,9 +120,7 @@ area.addEventListener('click', (e) => {
     const b = e.target.closest('[data-a]');
     if (!b) return;
     const f = ficha(), { a, l, i } = b.dataset;
-    if (a === 'nova') { const n = novaFicha(); fichas.push(n); atual = n.id; }
     if (a === 'exportar') return exportar(f);
-    if (a === 'apagar') { if (!confirm('Apagar esta ficha?')) return; fichas = fichas.filter((x) => x !== f); atual = fichas[0]?.id; }
     if (a === 'destravar') { if (!confirm('Só o Mestre: destravar a vertente?')) return; f.vertente = ''; }
     if (a === 'bonus') { if (!confirm(`Escolher ${b.textContent}? Só dá para escolher uma vez.`)) return; f.bonusRacial = b.dataset.k; }
     if (a === 'destravar-bonus') { if (!confirm('Só o Mestre: destravar o bônus racial?')) return; f.bonusRacial = ''; }
@@ -142,9 +128,13 @@ area.addEventListener('click', (e) => {
     if (a === 'item' || a === 'habilidade') f[a === 'item' ? 'itens' : 'habilidades'].push({ equipado: true, efeitos: [] });
     if (a === 'efeito') caminho(f, l).push({ alvo: '', valor: 1 });
     if (a === 'tirar') caminho(f, l).splice(Number(i), 1);
-    if (a === 'nova' || a === 'apagar') { salvar(fichas); return desenhar(); }
     limitar(f);
     atualizar();
 });
 
-desenhar();
+return (id) => {
+    fichas = carregar();
+    if (!id) { const n = novaFicha(); fichas.push(n); salvar(fichas); id = n.id; }
+    atual = id; desenhar();
+};
+})();
