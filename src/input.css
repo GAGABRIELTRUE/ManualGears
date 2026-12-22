@@ -32,3 +32,10 @@
 
 html { scroll-behavior: smooth; }
 body:has(dialog[open]) { overflow: hidden; }
+
+/* rodapé no fim da tela, mesmo em páginas curtas */
+body { min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; }
+/* respiro entre botões e campos da batalha */
+.acoes p { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+[data-a] + [data-a] { margin-left: .25rem; }

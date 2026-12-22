@@ -19,6 +19,8 @@ function salvar(fichas) {
     catch { alert('Não consegui salvar. Exporte a ficha para não perder.'); }
 }
 
+const carregarMonstros = () => { try { return JSON.parse(localStorage.getItem('eterngears-monstros')) || []; } catch { return []; } };
+
 function exportar(f) {
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([JSON.stringify(f, null, 2)], { type: 'application/json' }));
