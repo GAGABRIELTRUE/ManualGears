@@ -3,3 +3,6 @@ node_modules/
 inimigos*.json
 ficha-*.json
 Export_Base_*.json
+
+biomas*.json
+aventura*.json

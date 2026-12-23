@@ -84,4 +84,15 @@ area.addEventListener('click', (e) => {
     if (a === 'passar') passar();
     salvarTudo(); desenhar(); animarDados(rolagens);
 });
+// Inimigos vindos da página de aventura
+if (!luta) {
+    try {
+        for (const i of JSON.parse(localStorage.getItem('eterngears-encontro')) || []) {
+            const m = monstros.find((x) => x.nome === i.nome);
+            if (m) escolhidos[m.id] = i.qtd;
+        }
+        localStorage.removeItem('eterngears-encontro');
+    } catch {}
+}
+
 desenhar();

@@ -3,6 +3,7 @@
     const paginas = [
         ['index.html', 'Início'],
         ['fichas.html', 'Fichas'],
+        ['aventura.html', 'Aventura'],
         ['batalha.html', 'Batalha'],
     ];
     const atual = location.pathname.split('/').pop() || 'index.html';
