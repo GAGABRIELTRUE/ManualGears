@@ -1,34 +1,4 @@
 @import url("https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Old+Standard+TT:wght@400;700&display=swap");
 @import "tailwindcss";
-
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-@theme {
-    --font-titulo: "IM Fell English SC", Georgia, serif;
-    --font-texto: "Old Standard TT", Georgia, serif;
-}
-
-/* papel envelhecido no claro, fuligem e latão no escuro */
-:root {
-    --fundo: #e8dcc0;
-    --painel: #d9c8a2;
-    --tinta: #2b2118;
-    --metal: #7a4a1d;
-}
-:root[data-theme="dark"] {
-    color-scheme: dark;
-    --fundo: #171310;
-    --painel: #241c15;
-    --tinta: #e6d8b8;
-    --metal: #c9973f;
-}
-
-@theme inline {
-    --color-fundo: var(--fundo);
-    --color-painel: var(--painel);
-    --color-tinta: var(--tinta);
-    --color-metal: var(--metal);
-}
-
-html { scroll-behavior: smooth; }
-body:has(dialog[open]) { overflow: hidden; }
+@import "./estilos/tema.css";
+@import "./estilos/batalha.css";

@@ -1,0 +1,11 @@
+/* batalha: dados, impacto e destaque do log */
+.dado { width: 6rem; height: 6rem; display: grid; place-items: center; font: 2.5rem var(--font-titulo); color: var(--tinta); background: var(--painel); border: 4px double var(--metal); border-radius: 1rem; }
+.girando { animation: girar .35s linear infinite; }
+.abalo { animation: abalo .5s ease 2; }
+.novo { animation: surgir .5s ease; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes abalo { 25% { transform: translateX(-6px); box-shadow: 0 0 16px #b3261e; } 75% { transform: translateX(6px); } }
+@keyframes surgir { from { opacity: 0; transform: scale(.9); } }
+@media (prefers-reduced-motion: reduce) { .abalo, .novo { animation: none; } }
+
+.dado { width: 5rem; height: 5rem; font-size: 2rem; }
